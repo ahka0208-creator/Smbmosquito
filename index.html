@@ -1,0 +1,2318 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>銀礦灣 30 秒瘋狂拍蚊大作戰｜即時排行榜贏活動券及住宿券</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #1e293b;
+      --card: #162032;
+      --card-border: rgba(148, 163, 184, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --teal: #14b8a6;
+      --rose: #f43f5e;
+      --gold: #facc15;
+      --silver: #cbd5e1;
+      --bronze: #fb923c;
+      --radius: 16px;
+      --shadow: 0 14px 36px rgba(2, 6, 23, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      background: radial-gradient(circle at top right, #1e3a5f 0%, #0f172a 52%, #090d1a 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.45;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(22, 32, 50, 0.88);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-text p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(20, 184, 166, 0.14);
+      color: #5eead4;
+      border: 1px solid rgba(20, 184, 166, 0.35);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2dd4bf;
+      box-shadow: 0 0 8px #2dd4bf;
+    }
+
+    .status-pill.cloud {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .status-pill.cloud .status-dot {
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+    }
+
+    .icon-btn {
+      appearance: none;
+      border: 1px solid var(--card-border);
+      background: rgba(30, 41, 59, 0.9);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: #334155;
+      border-color: rgba(248, 250, 252, 0.3);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: rgba(22, 32, 50, 0.92);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Player Bar */
+    .player-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .input-wrap {
+      flex: 1 1 180px;
+      display: flex;
+      align-items: center;
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 4px 12px;
+      gap: 8px;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.95rem;
+      padding: 7px 0;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 11px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.35);
+      transition: transform 0.12s ease, filter 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid var(--card-border);
+      background: #1e293b;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      background: #334155;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    /* HUD */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .hud-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .hud-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hud-value {
+      font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+      font-weight: 800;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-value.score { color: var(--gold); }
+    .hud-value.time { color: #38bdf8; }
+    .hud-value.time.urgent { color: var(--rose); animation: pulseText 0.55s infinite; }
+    .hud-value.combo { color: #fb923c; }
+    .hud-value.best { color: #5eead4; }
+
+    @keyframes pulseText {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    /* Canvas Container */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 320px;
+      max-height: 520px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(148, 163, 184, 0.25);
+      background: #0b1325;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    @media (max-width: 540px) {
+      .stage-wrap {
+        aspect-ratio: 4 / 4.3;
+        min-height: 340px;
+      }
+    }
+
+    canvas#gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    .fever-banner {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #f59e0b, #ef4444, #ec4899);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 16px rgba(239, 68, 68, 0.55);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+      z-index: 4;
+    }
+
+    .fever-banner.active {
+      opacity: 1;
+    }
+
+    /* Stage Overlay (Start / Result) */
+    .stage-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 13, 26, 0.78);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      z-index: 6;
+      transition: opacity 0.2s ease;
+    }
+
+    .stage-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .overlay-card {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(22, 32, 50, 0.96);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    .overlay-title {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .overlay-desc {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .target-legend {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .legend-item {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .legend-emoji {
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .result-score-big {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1.1;
+      margin: 6px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-stats {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .prize-callout {
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .prize-callout.stay {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(234, 88, 12, 0.22));
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      color: #fef08a;
+    }
+
+    .prize-callout.activity {
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.22), rgba(56, 189, 248, 0.2));
+      border: 1px solid rgba(45, 212, 191, 0.55);
+      color: #99f6e4;
+    }
+
+    .prize-callout.none {
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #cbd5e1;
+    }
+
+    .overlay-btns {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Footer tips under canvas */
+    .stage-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Right Panel: Prizes & Leaderboard */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .prize-tiers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tier-box {
+      border-radius: 12px;
+      padding: 10px 11px;
+      border: 1px solid var(--card-border);
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    .tier-box.stay {
+      border-color: rgba(250, 204, 21, 0.45);
+      background: linear-gradient(160deg, rgba(250, 204, 21, 0.12), rgba(15, 23, 42, 0.92));
+    }
+
+    .tier-box.activity {
+      border-color: rgba(45, 212, 191, 0.4);
+      background: linear-gradient(160deg, rgba(20, 184, 166, 0.12), rgba(15, 23, 42, 0.92));
+    }
+
+    .tier-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 3px;
+    }
+
+    .tier-box.stay .tier-tag { color: var(--gold); }
+    .tier-box.activity .tier-tag { color: #5eead4; }
+
+    .tier-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .tier-req {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tab-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      appearance: none;
+      border: 1px solid var(--card-border);
+      background: #0f172a;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+    }
+
+    .lb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .lb-row {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      transition: transform 0.12s ease;
+    }
+
+    .lb-row.me {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    .lb-rank {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.88rem;
+      background: rgba(30, 41, 59, 0.9);
+      color: var(--muted);
+    }
+
+    .lb-rank.r1 { background: rgba(250, 204, 21, 0.22); color: var(--gold); }
+    .lb-rank.r2 { background: rgba(203, 213, 225, 0.22); color: var(--silver); }
+    .lb-rank.r3 { background: rgba(251, 146, 60, 0.22); color: var(--bronze); }
+
+    .lb-info {
+      min-width: 0;
+    }
+
+    .lb-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lb-meta {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .prize-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
+    .prize-chip.stay {
+      background: rgba(250, 204, 21, 0.2);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+    }
+
+    .prize-chip.activity {
+      background: rgba(20, 184, 166, 0.2);
+      color: #5eead4;
+      border: 1px solid rgba(45, 212, 191, 0.45);
+    }
+
+    .lb-score {
+      text-align: right;
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lb-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .lb-actions button {
+      flex: 1 1 120px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.76);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #162032;
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .close-x {
+      appearance: none;
+      border: none;
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .help-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+
+    .help-box ol {
+      margin: 6px 0 0 18px;
+      padding: 0;
+    }
+
+    .help-box li {
+      margin-bottom: 4px;
+    }
+
+    /* Voucher Ticket */
+    .voucher-ticket {
+      border-radius: 16px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 2px dashed rgba(255, 255, 255, 0.45);
+    }
+
+    .voucher-ticket.stay {
+      background: linear-gradient(135deg, #92400e 0%, #d97706 48%, #b45309 100%);
+      color: #fffbeb;
+    }
+
+    .voucher-ticket.activity {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 52%, #0369a1 100%);
+      color: #f0fdfa;
+    }
+
+    .voucher-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+      font-size: 0.74rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .voucher-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin: 0 0 6px;
+    }
+
+    .voucher-code-box {
+      margin-top: 12px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .voucher-meta {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      opacity: 0.92;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🦟</div>
+        <div class="brand-text">
+          <h1>銀礦灣 30 秒瘋狂拍蚊大作戰</h1>
+          <p>一點即玩・即時排行榜・高分即贏活動券及住宿券！</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div id="syncPill" class="status-pill" title="排行榜連線狀態">
+          <span class="status-dot"></span>
+          <span id="syncText">本機即時榜</span>
+        </div>
+        <button id="muteBtn" class="icon-btn" type="button" aria-label="切換音效">🔊 音效開</button>
+        <button id="adminBtn" class="icon-btn" type="button">⚙️ 主辦方設定</button>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="main-grid">
+      <!-- Game Column -->
+      <section class="panel" aria-label="遊戲區">
+        <div class="player-bar">
+          <div class="input-wrap">
+            <span aria-hidden="true">😎</span>
+            <input id="playerNameInput" type="text" maxlength="16" placeholder="輸入你的暱稱上榜（例：銀礦灣蚊王）" />
+          </div>
+          <button id="quickStartBtn" class="btn-primary" type="button">⚡ 開始 30 秒挑戰</button>
+        </div>
+
+        <div class="hud-grid">
+          <div class="hud-card">
+            <div class="hud-label">現時分數</div>
+            <div id="hudScore" class="hud-value score">0</div>
+          </div>
+          <div class="hud-card">
+            <div class="hud-label">剩餘時間</div>
+            <div id="hudTime" class="hud-value time">30.0s</div>
+          </div>
+          <div class="hud-card">
+            <div class="hud-label">連擊倍率</div>
+            <div id="hudCombo" class="hud-value combo">x1</div>
+          </div>
+          <div class="hud-card">
+            <div class="hud-label">個人最高</div>
+            <div id="hudBest" class="hud-value best">0</div>
+          </div>
+        </div>
+
+        <div id="stageWrap" class="stage-wrap">
+          <div id="feverBanner" class="fever-banner">🔥 蚊香無雙 FEVER！分數雙倍 x2 🔥</div>
+          <canvas id="gameCanvas"></canvas>
+
+          <!-- Start / Game Over Overlay -->
+          <div id="stageOverlay" class="stage-overlay">
+            <div id="startCard" class="overlay-card">
+              <h2 class="overlay-title">啪爆銀礦灣大花蚊！</h2>
+              <p class="overlay-desc">30 秒內瘋狂點擊蚊子儲分，連擊越快分數越高，達標即拎電子獎券！</p>
+              <div class="target-legend">
+                <div class="legend-item"><span class="legend-emoji">🦟</span><span><b>大花蚊</b><br>+10 分</span></div>
+                <div class="legend-item"><span class="legend-emoji">✨</span><span><b>黃金巨蚊王</b><br>+50 分</span></div>
+                <div class="legend-item"><span class="legend-emoji">🌀</span><span><b>神級蚊香</b><br>全場清蚊＋雙倍</span></div>
+                <div class="legend-item"><span class="legend-emoji">🐝</span><span><b>營地蜜蜂</b><br>-20 分（唔好拍！）</span></div>
+              </div>
+              <div class="overlay-btns">
+                <button id="overlayStartBtn" class="btn-primary" type="button">🎯 立即開拍！</button>
+              </div>
+            </div>
+
+            <div id="resultCard" class="overlay-card" style="display:none;">
+              <h2 id="resultHeadline" class="overlay-title">時間到！拍蚊戰績</h2>
+              <div id="resultScore" class="result-score-big">0</div>
+              <div id="resultStats" class="result-stats"></div>
+              <div id="prizeCallout" class="prize-callout none">差少少就拎到活動券，再挑戰多一次！</div>
+              <div class="overlay-btns">
+                <button id="claimVoucherBtn" class="btn-primary" type="button" style="display:none;">🎟️ 領取電子獎券</button>
+                <button id="playAgainBtn" class="btn-secondary" type="button">🔄 再玩一次</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <span>💡 支援手機多點觸控及電腦滑鼠；按 <b>Space</b> 可極速再開一局</span>
+          <span id="lastActionHint">準備就緒</span>
+        </div>
+      </section>
+
+      <!-- Leaderboard & Prizes Column -->
+      <aside class="panel" aria-label="即時排行榜及獎品">
+        <div class="section-head">
+          <h2>🏆 即時排行榜</h2>
+          <button id="refreshLbBtn" class="icon-btn" type="button">🔄 更新</button>
+        </div>
+
+        <div class="prize-tiers">
+          <div class="tier-box stay">
+            <div class="tier-tag">👑 終極大獎</div>
+            <div id="stayPrizeLabel" class="tier-name">營地住宿券</div>
+            <div id="stayReqLabel" class="tier-req">達 800 分或第 1 名</div>
+          </div>
+          <div class="tier-box activity">
+            <div class="tier-tag">🎯 精選獎賞</div>
+            <div id="actPrizeLabel" class="tier-name">營地活動券</div>
+            <div id="actReqLabel" class="tier-req">達 400 分或前 5 名</div>
+          </div>
+        </div>
+
+        <div class="tab-row">
+          <button id="tabAll" class="tab-btn active" type="button">全部排名</button>
+          <button id="tabWinners" class="tab-btn" type="button">🎟️ 得獎名單</button>
+        </div>
+
+        <div id="leaderboardList" class="lb-list"></div>
+
+        <div class="lb-actions">
+          <button id="shareLinkBtn" class="btn-secondary" type="button">🔗 複製遊戲連結</button>
+          <button id="myVoucherBtn" class="btn-secondary" type="button">🎟️ 我的獎券</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Voucher Modal -->
+  <div id="voucherModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="voucherModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="voucherModalTitle">🎟️ 電子得獎憑證</h3>
+        <button id="closeVoucherBtn" class="close-x" type="button" aria-label="關閉">✕</button>
+      </div>
+      <div id="voucherTicket" class="voucher-ticket activity">
+        <div id="voucherBadge" class="voucher-badge">銀礦灣拍蚊大賽得獎憑證</div>
+        <h4 id="voucherName" class="voucher-title">營地活動券 1 張</h4>
+        <div id="voucherSub">請截圖並於營地接待處向職員出示此憑證核對領獎。</div>
+        <div id="voucherCode" class="voucher-code-box">SMB-0000-0000</div>
+        <div class="voucher-meta">
+          <span id="voucherPlayer">得獎者：玩家</span>
+          <span id="voucherScoreMeta">分數：0 分</span>
+          <span id="voucherDate">日期：-</span>
+        </div>
+      </div>
+      <div class="overlay-btns">
+        <button id="copyVoucherCodeBtn" class="btn-primary" type="button">📋 複製領獎碼</button>
+        <button id="closeVoucherBtn2" class="btn-secondary" type="button">返回遊戲</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin / Cloud Sync Modal -->
+  <div id="adminModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="adminModalTitle">⚙️ 主辦方設定與跨裝置即時榜</h3>
+        <button id="closeAdminBtn" class="close-x" type="button" aria-label="關閉">✕</button>
+      </div>
+
+      <div class="help-box">
+        <b>如何讓所有玩家點一條 Link 共享同一個即時排行榜？</b>
+        <ol>
+          <li>將此 HTML 檔案上載至 <b>GitHub Pages</b>（免費獲得公開連結）。</li>
+          <li>到 <b>Firebase Realtime Database</b> 建立免費資料庫，將網址貼到下方（例如 <code>https://your-app.firebaseio.com/scores.json</code>）。</li>
+          <li>按下「儲存並複製玩家連結」，發送連結俾營友即可即時跨手機鬥高分！</li>
+        </ol>
+      </div>
+
+      <div class="field">
+        <label for="cloudUrlInput">雲端排行榜 API 網址（選填，支援 Firebase `.json` 或 Apps Script）</label>
+        <input id="cloudUrlInput" type="url" placeholder="https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app/scores.json" />
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="stayNameInput">終極大獎名稱</label>
+          <input id="stayNameInput" type="text" maxlength="20" value="營地住宿券" />
+        </div>
+        <div class="field">
+          <label for="stayScoreInput">住宿券達標分數</label>
+          <input id="stayScoreInput" type="number" min="100" max="9999" step="50" value="800" />
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="actNameInput">精選獎賞名稱</label>
+          <input id="actNameInput" type="text" maxlength="20" value="營地活動券" />
+        </div>
+        <div class="field">
+          <label for="actScoreInput">活動券達標分數</label>
+          <input id="actScoreInput" type="number" min="50" max="9999" step="50" value="400" />
+        </div>
+      </div>
+
+      <div class="overlay-btns" style="margin-bottom:10px;">
+        <button id="saveAdminBtn" class="btn-primary" type="button">💾 儲存設定</button>
+        <button id="copyConfigLinkBtn" class="btn-secondary" type="button">🔗 複製帶設定連結</button>
+      </div>
+      <div class="overlay-btns">
+        <button id="exportCsvBtn" class="btn-secondary" type="button">📥 匯出得獎名單 CSV</button>
+        <button id="resetLbBtn" class="btn-secondary" type="button">🗑️ 重設本機榜</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Safe Storage ---------- */
+      const STORAGE_KEYS = {
+        scores: 'smb_mosquito_scores_v1',
+        player: 'smb_mosquito_player_v1',
+        config: 'smb_mosquito_config_v1',
+        voucher: 'smb_mosquito_voucher_v1'
+      };
+
+      function safeGet(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeSet(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {
+          /* ignore sandbox storage blocks */
+        }
+      }
+
+      /* ---------- Default Config & Demo Data ---------- */
+      const DEFAULT_CONFIG = {
+        cloudUrl: '',
+        stayName: '營地住宿券',
+        stayScore: 800,
+        actName: '營地活動券',
+        actScore: 400
+      };
+
+      const DEMO_SCORES = [
+        { id: 'd1', name: '梅窩神掌阿豪', score: 920, slaps: 41, maxCombo: 14, ts: Date.now() - 1000 * 60 * 18 },
+        { id: 'd2', name: '銀礦灣蚊怕水', score: 740, slaps: 36, maxCombo: 11, ts: Date.now() - 1000 * 60 * 42 },
+        { id: 'd3', name: '營地飛毛腿', score: 610, slaps: 31, maxCombo: 9, ts: Date.now() - 1000 * 60 * 75 },
+        { id: 'd4', name: '阿Wing教練', score: 520, slaps: 28, maxCombo: 8, ts: Date.now() - 1000 * 60 * 120 },
+        { id: 'd5', name: '大嶼山露營妹', score: 430, slaps: 24, maxCombo: 6, ts: Date.now() - 1000 * 60 * 180 },
+        { id: 'd6', name: '路過飲茶師兄', score: 290, slaps: 18, maxCombo: 4, ts: Date.now() - 1000 * 60 * 240 }
+      ];
+
+      /* ---------- State ---------- */
+      let config = Object.assign({}, DEFAULT_CONFIG, safeGet(STORAGE_KEYS.config, {}));
+      // Check URL params for shared cloud DB or custom thresholds
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const paramDb = params.get('db');
+        if (paramDb && /^https:\/\//i.test(paramDb)) {
+          config.cloudUrl = paramDb;
+        }
+        const paramStay = Number(params.get('stay'));
+        if (paramStay >= 100) config.stayScore = paramStay;
+        const paramAct = Number(params.get('act'));
+        if (paramAct >= 50) config.actScore = paramAct;
+      } catch (e) {
+        /* ignore URL parse errors */
+      }
+
+      let leaderboard = safeGet(STORAGE_KEYS.scores, null);
+      if (!Array.isArray(leaderboard) || leaderboard.length === 0) {
+        leaderboard = DEMO_SCORES.slice();
+        safeSet(STORAGE_KEYS.scores, leaderboard);
+      }
+
+      let currentTab = 'all'; // 'all' | 'winners'
+      let latestVoucher = safeGet(STORAGE_KEYS.voucher, null);
+      let cloudPollTimer = null;
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      /* ---------- Audio (Web Audio API) ---------- */
+      function ensureAudio() {
+        if (!soundEnabled) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(function () {});
+        }
+        return audioCtx;
+      }
+
+      function playSound(type) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'slap') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(140, now + 0.08);
+          gain.gain.setValueAtTime(0.24, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === 'gold') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(740, now);
+          osc.frequency.setValueAtTime(988, now + 0.06);
+          osc.frequency.setValueAtTime(1318, now + 0.12);
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (type === 'fever') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(330, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.25);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (type === 'oops') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(200, now);
+          osc.frequency.linearRampToValueAtTime(110, now + 0.18);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        } else if (type === 'win') {
+          [523.25, 659.25, 783.99, 1046.5].forEach(function (freq, idx) {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(freq, now + idx * 0.08);
+            g.gain.setValueAtTime(0.18, now + idx * 0.08);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+            o.connect(g);
+            g.connect(ctx.destination);
+            o.start(now + idx * 0.08);
+            o.stop(now + idx * 0.08 + 0.25);
+          });
+        }
+      }
+
+      /* ---------- DOM Elements ---------- */
+      const el = {
+        canvas: document.getElementById('gameCanvas'),
+        stageWrap: document.getElementById('stageWrap'),
+        stageOverlay: document.getElementById('stageOverlay'),
+        startCard: document.getElementById('startCard'),
+        resultCard: document.getElementById('resultCard'),
+        feverBanner: document.getElementById('feverBanner'),
+        playerNameInput: document.getElementById('playerNameInput'),
+        quickStartBtn: document.getElementById('quickStartBtn'),
+        overlayStartBtn: document.getElementById('overlayStartBtn'),
+        playAgainBtn: document.getElementById('playAgainBtn'),
+        claimVoucherBtn: document.getElementById('claimVoucherBtn'),
+        hudScore: document.getElementById('hudScore'),
+        hudTime: document.getElementById('hudTime'),
+        hudCombo: document.getElementById('hudCombo'),
+        hudBest: document.getElementById('hudBest'),
+        resultHeadline: document.getElementById('resultHeadline'),
+        resultScore: document.getElementById('resultScore'),
+        resultStats: document.getElementById('resultStats'),
+        prizeCallout: document.getElementById('prizeCallout'),
+        lastActionHint: document.getElementById('lastActionHint'),
+        syncPill: document.getElementById('syncPill'),
+        syncText: document.getElementById('syncText'),
+        muteBtn: document.getElementById('muteBtn'),
+        adminBtn: document.getElementById('adminBtn'),
+        stayPrizeLabel: document.getElementById('stayPrizeLabel'),
+        stayReqLabel: document.getElementById('stayReqLabel'),
+        actPrizeLabel: document.getElementById('actPrizeLabel'),
+        actReqLabel: document.getElementById('actReqLabel'),
+        tabAll: document.getElementById('tabAll'),
+        tabWinners: document.getElementById('tabWinners'),
+        leaderboardList: document.getElementById('leaderboardList'),
+        refreshLbBtn: document.getElementById('refreshLbBtn'),
+        shareLinkBtn: document.getElementById('shareLinkBtn'),
+        myVoucherBtn: document.getElementById('myVoucherBtn'),
+        voucherModal: document.getElementById('voucherModal'),
+        voucherTicket: document.getElementById('voucherTicket'),
+        voucherBadge: document.getElementById('voucherBadge'),
+        voucherName: document.getElementById('voucherName'),
+        voucherSub: document.getElementById('voucherSub'),
+        voucherCode: document.getElementById('voucherCode'),
+        voucherPlayer: document.getElementById('voucherPlayer'),
+        voucherScoreMeta: document.getElementById('voucherScoreMeta'),
+        voucherDate: document.getElementById('voucherDate'),
+        closeVoucherBtn: document.getElementById('closeVoucherBtn'),
+        closeVoucherBtn2: document.getElementById('closeVoucherBtn2'),
+        copyVoucherCodeBtn: document.getElementById('copyVoucherCodeBtn'),
+        adminModal: document.getElementById('adminModal'),
+        closeAdminBtn: document.getElementById('closeAdminBtn'),
+        cloudUrlInput: document.getElementById('cloudUrlInput'),
+        stayNameInput: document.getElementById('stayNameInput'),
+        stayScoreInput: document.getElementById('stayScoreInput'),
+        actNameInput: document.getElementById('actNameInput'),
+        actScoreInput: document.getElementById('actScoreInput'),
+        saveAdminBtn: document.getElementById('saveAdminBtn'),
+        copyConfigLinkBtn: document.getElementById('copyConfigLinkBtn'),
+        exportCsvBtn: document.getElementById('exportCsvBtn'),
+        resetLbBtn: document.getElementById('resetLbBtn'),
+        toast: document.getElementById('toast')
+      };
+
+      /* ---------- Toast & Clipboard ---------- */
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.toast.classList.remove('show');
+        }, 2400);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg);
+          }).catch(function () {
+            fallbackCopy(text, successMsg);
+          });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('請手動複製內容');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* ---------- Prize Logic ---------- */
+      function getPrizeForEntry(score, rank) {
+        if (score >= config.stayScore || rank === 1) {
+          return { tier: 'stay', label: config.stayName };
+        }
+        if (score >= config.actScore || (rank >= 2 && rank <= 5)) {
+          return { tier: 'activity', label: config.actName };
+        }
+        return null;
+      }
+
+      function generateVoucherCode(tier) {
+        const prefix = tier === 'stay' ? 'SMB-STAY' : 'SMB-ACT';
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let part = '';
+        for (let i = 0; i < 6; i++) {
+          part += chars[Math.floor(Math.random() * chars.length)];
+        }
+        return prefix + '-' + part;
+      }
+
+      function getPlayerName() {
+        const val = (el.playerNameInput.value || '').trim();
+        return val || '無名拍蚊俠';
+      }
+
+      /* ---------- Leaderboard & Cloud Sync ---------- */
+      function sortAndTrim(list) {
+        return list
+          .filter(function (item) {
+            return item && typeof item.score === 'number' && !Number.isNaN(item.score);
+          })
+          .sort(function (a, b) {
+            if (b.score !== a.score) return b.score - a.score;
+            return (a.ts || 0) - (b.ts || 0);
+          })
+          .slice(0, 50);
+      }
+
+      function formatAgo(ts) {
+        if (!ts) return '剛剛';
+        const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+        if (diffSec < 60) return '剛剛';
+        if (diffSec < 3600) return Math.floor(diffSec / 60) + ' 分鐘前';
+        if (diffSec < 86400) return Math.floor(diffSec / 3600) + ' 小時前';
+        return Math.floor(diffSec / 86400) + ' 日前';
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderConfigLabels() {
+        el.stayPrizeLabel.textContent = config.stayName;
+        el.stayReqLabel.textContent = '達 ' + config.stayScore + ' 分或第 1 名';
+        el.actPrizeLabel.textContent = config.actName;
+        el.actReqLabel.textContent = '達 ' + config.actScore + ' 分或前 5 名';
+
+        if (config.cloudUrl) {
+          el.syncPill.classList.add('cloud');
+          el.syncText.textContent = '雲端即時同步中';
+        } else {
+          el.syncPill.classList.remove('cloud');
+          el.syncText.textContent = '本機即時榜';
+        }
+      }
+
+      function renderLeaderboard() {
+        leaderboard = sortAndTrim(leaderboard);
+        const myName = getPlayerName();
+        const myBest = leaderboard.reduce(function (acc, item) {
+          return item.name === myName && item.score > acc ? item.score : acc;
+        }, 0);
+        el.hudBest.textContent = myBest;
+
+        const rows = leaderboard.map(function (item, idx) {
+          const rank = idx + 1;
+          const prize = getPrizeForEntry(item.score, rank);
+          return { item: item, rank: rank, prize: prize };
+        }).filter(function (entry) {
+          return currentTab === 'all' ? true : Boolean(entry.prize);
+        });
+
+        if (rows.length === 0) {
+          el.leaderboardList.innerHTML = '<div style="text-align:center;padding:24px;color:#94a3b8;font-size:0.86rem;">暫時未有得獎紀錄，快啲落場搶第一！</div>';
+          return;
+        }
+
+        el.leaderboardList.innerHTML = rows.map(function (entry) {
+          const r = entry.rank;
+          const rankClass = r === 1 ? 'r1' : r === 2 ? 'r2' : r === 3 ? 'r3' : '';
+          const rankLabel = r === 1 ? '🥇' : r === 2 ? '🥈' : r === 3 ? '🥉' : r;
+          const isMe = entry.item.name === myName;
+          const prizeHtml = entry.prize
+            ? '<span class="prize-chip ' + entry.prize.tier + '">' +
+              (entry.prize.tier === 'stay' ? '🏠 ' : '🎯 ') +
+              escapeHtml(entry.prize.label) + '</span>'
+            : '';
+          return (
+            '<div class="lb-row' + (isMe ? ' me' : '') + '">' +
+              '<div class="lb-rank ' + rankClass + '">' + rankLabel + '</div>' +
+              '<div class="lb-info">' +
+                '<div class="lb-name">' + escapeHtml(entry.item.name) + (isMe ? ' <span style="font-size:0.7rem;color:#fbbf24;">(你)</span>' : '') + '</div>' +
+                '<div class="lb-meta">' + prizeHtml + '<span>' + formatAgo(entry.item.ts) + '</span></div>' +
+              '</div>' +
+              '<div class="lb-score">' + entry.item.score + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      async function fetchCloudLeaderboard(silent) {
+        if (!config.cloudUrl) {
+          renderLeaderboard();
+          return;
+        }
+        try {
+          const res = await fetch(config.cloudUrl, { method: 'GET' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          let list = [];
+          if (Array.isArray(data)) {
+            list = data;
+          } else if (data && typeof data === 'object') {
+            list = Object.keys(data).map(function (k) {
+              return Object.assign({ id: k }, data[k]);
+            });
+          }
+          if (list.length > 0) {
+            leaderboard = sortAndTrim(list);
+            safeSet(STORAGE_KEYS.scores, leaderboard);
+          }
+          renderLeaderboard();
+          if (!silent) showToast('已更新雲端即時排行榜');
+        } catch (err) {
+          if (!silent) showToast('雲端讀取失敗，已切換顯示本機榜');
+          renderLeaderboard();
+        }
+      }
+
+      async function submitScore(entry) {
+        leaderboard.push(entry);
+        leaderboard = sortAndTrim(leaderboard);
+        safeSet(STORAGE_KEYS.scores, leaderboard);
+        renderLeaderboard();
+
+        if (config.cloudUrl) {
+          try {
+            const res = await fetch(config.cloudUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(entry)
+            });
+            if (res.ok) {
+              fetchCloudLeaderboard(true);
+            }
+          } catch (err) {
+            showToast('雲端上傳暫時離線，分數已存於本機');
+          }
+        }
+      }
+
+      function setupCloudPolling() {
+        if (cloudPollTimer) clearInterval(cloudPollTimer);
+        if (config.cloudUrl) {
+          fetchCloudLeaderboard(true);
+          cloudPollTimer = setInterval(function () {
+            if (!game.running) fetchCloudLeaderboard(true);
+          }, 8000);
+        }
+      }
+
+      /* ---------- Game Engine (<canvas>) ---------- */
+      const ctx = el.canvas.getContext('2d');
+      const GAME_DURATION = 30.0;
+
+      const game = {
+        running: false,
+        width: 640,
+        height: 480,
+        score: 0,
+        timeLeft: GAME_DURATION,
+        combo: 0,
+        maxCombo: 0,
+        slaps: 0,
+        misses: 0,
+        feverLeft: 0,
+        shake: 0,
+        targets: [],
+        particles: [],
+        popups: [],
+        splats: [],
+        spawnAcc: 0,
+        lastFrame: 0,
+        rafId: null
+      };
+
+      function resizeCanvas() {
+        const rect = el.stageWrap.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        game.width = Math.max(300, Math.floor(rect.width));
+        game.height = Math.max(260, Math.floor(rect.height));
+        el.canvas.width = Math.floor(game.width * dpr);
+        el.canvas.height = Math.floor(game.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawScene(0);
+      }
+
+      function spawnTarget() {
+        const r = Math.random();
+        let type = 'normal';
+        if (r < 0.14) type = 'golden';
+        else if (r < 0.25) type = 'decoy';
+        else if (r < 0.32 && game.feverLeft <= 0) type = 'powerup';
+
+        const radius = type === 'golden' ? 25 : type === 'powerup' ? 28 : 30;
+        const fromLeft = Math.random() < 0.5;
+        const x = fromLeft ? -radius : game.width + radius;
+        const y = 60 + Math.random() * (game.height - 140);
+        const speedBase = type === 'golden' ? 210 : type === 'powerup' ? 145 : 120 + Math.random() * 75;
+        const difficultyBoost = 1 + (GAME_DURATION - game.timeLeft) / 45;
+        const vx = (fromLeft ? 1 : -1) * speedBase * difficultyBoost;
+
+        game.targets.push({
+          id: Math.random().toString(36).slice(2),
+          type: type,
+          x: x,
+          y: y,
+          baseY: y,
+          vx: vx,
+          amp: type === 'golden' ? 42 : 22 + Math.random() * 20,
+          freq: type === 'golden' ? 5.8 : 2.8 + Math.random() * 2.2,
+          phase: Math.random() * Math.PI * 2,
+          radius: radius,
+          age: 0
+        });
+      }
+
+      function addPopup(x, y, text, color) {
+        game.popups.push({ x: x, y: y, text: text, color: color, life: 0.75, maxLife: 0.75 });
+      }
+
+      function addBurst(x, y, color, count) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+          const spd = 70 + Math.random() * 140;
+          game.particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            r: 3 + Math.random() * 4,
+            color: color,
+            life: 0.45,
+            maxLife: 0.45
+          });
+        }
+      }
+
+      function triggerFever(x, y) {
+        game.feverLeft = 4.5;
+        game.shake = 10;
+        el.feverBanner.classList.add('active');
+        playSound('fever');
+        addPopup(x, y, '🌀 蚊香無雙 x2！', '#fde047');
+        addBurst(x, y, '#facc15', 18);
+
+        // Clear all mosquitoes currently on screen for bonus points!
+        let cleared = 0;
+        game.targets = game.targets.filter(function (t) {
+          if (t.type === 'normal' || t.type === 'golden') {
+            cleared++;
+            const pts = (t.type === 'golden' ? 50 : 15) * 2;
+            game.score += pts;
+            game.slaps++;
+            addBurst(t.x, t.y, '#fb923c', 8);
+            addPopup(t.x, t.y, '+' + pts, '#fef08a');
+            return false;
+          }
+          return true;
+        });
+        if (cleared > 0) {
+          el.lastActionHint.textContent = '蚊香一掃清走 ' + cleared + ' 隻蚊！';
+        }
+      }
+
+      function handleTap(clientX, clientY) {
+        if (!game.running) return;
+        const rect = el.canvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+
+        // Check topmost target first
+        let hitIndex = -1;
+        for (let i = game.targets.length - 1; i >= 0; i--) {
+          const t = game.targets[i];
+          const dx = x - t.x;
+          const dy = y - t.y;
+          const hitPad = 14; // generous mobile hitbox
+          if (dx * dx + dy * dy <= (t.radius + hitPad) * (t.radius + hitPad)) {
+            hitIndex = i;
+            break;
+          }
+        }
+
+        if (hitIndex === -1) {
+          game.misses++;
+          game.combo = 0;
+          addBurst(x, y, 'rgba(248,250,252,0.45)', 5);
+          addPopup(x, y, '拍空咗！', '#94a3b8');
+          updateHud();
+          return;
+        }
+
+        const t = game.targets.splice(hitIndex, 1)[0];
+
+        if (t.type === 'decoy') {
+          game.combo = 0;
+          game.score = Math.max(0, game.score - 20);
+          game.shake = 9;
+          playSound('oops');
+          addBurst(t.x, t.y, '#f43f5e', 12);
+          addPopup(t.x, t.y, '蜜蜂嚟㗎 -20!', '#fb7185');
+          el.lastActionHint.textContent = '哎呀！唔好拍營地蜜蜂！';
+        } else if (t.type === 'powerup') {
+          triggerFever(t.x, t.y);
+        } else {
+          game.slaps++;
+          game.combo++;
+          if (game.combo > game.maxCombo) game.maxCombo = game.combo;
+          const mult = Math.min(5, 1 + Math.floor(game.combo / 5));
+          const feverMult = game.feverLeft > 0 ? 2 : 1;
+          const base = t.type === 'golden' ? 50 : 10;
+          const pts = base * mult * feverMult;
+          game.score += pts;
+
+          game.splats.push({ x: t.x, y: t.y, r: t.radius * 0.7, life: 0.9, maxLife: 0.9, gold: t.type === 'golden' });
+          if (t.type === 'golden') {
+            playSound('gold');
+            game.shake = 6;
+            addBurst(t.x, t.y, '#facc15', 16);
+            addPopup(t.x, t.y, '巨蚊王 +' + pts + '!', '#fde047');
+            el.lastActionHint.textContent = '正呀！啪中黃金巨蚊王！';
+          } else {
+            playSound('slap');
+            addBurst(t.x, t.y, '#38bdf8', 10);
+            addPopup(t.x, t.y, '啪！+' + pts, '#f8fafc');
+          }
+        }
+        updateHud();
+      }
+
+      function updateHud() {
+        el.hudScore.textContent = game.score;
+        el.hudTime.textContent = Math.max(0, game.timeLeft).toFixed(1) + 's';
+        if (game.timeLeft <= 6 && game.running) {
+          el.hudTime.classList.add('urgent');
+        } else {
+          el.hudTime.classList.remove('urgent');
+        }
+        const mult = Math.min(5, 1 + Math.floor(game.combo / 5));
+        el.hudCombo.textContent = game.feverLeft > 0 ? 'x' + (mult * 2) + ' 🔥' : 'x' + mult;
+      }
+
+      /* ---------- Drawing ---------- */
+      function drawBackdrop(nowSec) {
+        const w = game.width;
+        const h = game.height;
+
+        // Twilight sky
+        const sky = ctx.createLinearGradient(0, 0, 0, h);
+        if (game.feverLeft > 0) {
+          sky.addColorStop(0, '#3b0764');
+          sky.addColorStop(0.55, '#7c2d12');
+          sky.addColorStop(1, '#1e293b');
+        } else {
+          sky.addColorStop(0, '#0c1b33');
+          sky.addColorStop(0.62, '#1d3b58');
+          sky.addColorStop(1, '#132a2e');
+        }
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        // Moon
+        ctx.fillStyle = 'rgba(254, 240, 138, 0.9)';
+        ctx.beginPath();
+        ctx.arc(w - 58, 52, 22, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Distant Lantau hills
+        ctx.fillStyle = '#0f2933';
+        ctx.beginPath();
+        ctx.moveTo(0, h - 78);
+        ctx.quadraticCurveTo(w * 0.25, h - 135, w * 0.55, h - 84);
+        ctx.quadraticCurveTo(w * 0.82, h - 42, w, h - 98);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+
+        // Camp lawn
+        ctx.fillStyle = '#14332b';
+        ctx.fillRect(0, h - 62, w, 62);
+
+        // Camp tent silhouettes
+        drawTent(w * 0.16, h - 52, 68, 42, '#f59e0b');
+        drawTent(w * 0.78, h - 50, 74, 46, '#14b8a6');
+
+        // String lights
+        ctx.strokeStyle = 'rgba(248, 250, 252, 0.22)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, 24);
+        ctx.quadraticCurveTo(w * 0.5, 48, w, 20);
+        ctx.stroke();
+
+        for (let i = 1; i <= 7; i++) {
+          const t = i / 8;
+          const lx = w * t;
+          const ly = (1 - t) * (1 - t) * 24 + 2 * (1 - t) * t * 48 + t * t * 20;
+          const glow = 0.6 + 0.4 * Math.sin(nowSec * 4 + i);
+          ctx.fillStyle = 'rgba(253, 224, 71, ' + glow.toFixed(2) + ')';
+          ctx.beginPath();
+          ctx.arc(lx, ly + 3, 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawTent(cx, baseY, width, height, color) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(cx - width / 2, baseY);
+        ctx.lineTo(cx, baseY - height);
+        ctx.lineTo(cx + width / 2, baseY);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
+        ctx.beginPath();
+        ctx.moveTo(cx - width * 0.16, baseY);
+        ctx.lineTo(cx, baseY - height * 0.52);
+        ctx.lineTo(cx + width * 0.16, baseY);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawTarget(t, nowSec) {
+        ctx.save();
+        ctx.translate(t.x, t.y);
+        const wingFlap = Math.sin(nowSec * 36 + t.phase) * 0.45;
+        const dir = t.vx >= 0 ? 1 : -1;
+        ctx.scale(dir, 1);
+
+        if (t.type === 'powerup') {
+          // Glowing mosquito coil
+          ctx.fillStyle = 'rgba(250, 204, 21, 0.22)';
+          ctx.beginPath();
+          ctx.arc(0, 0, t.radius + 7, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = '#4ade80';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          for (let a = 0; a < Math.PI * 5; a += 0.25) {
+            const rad = 2.6 * a;
+            const px = Math.cos(a) * rad * 0.55;
+            const py = Math.sin(a) * rad * 0.55;
+            if (a === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+
+          ctx.fillStyle = '#fb923c';
+          ctx.beginPath();
+          ctx.arc(13, -10, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (t.type === 'decoy') {
+          // Cute camp bee (don't slap!)
+          ctx.fillStyle = 'rgba(248, 250, 252, 0.72)';
+          ctx.beginPath();
+          ctx.ellipse(-4, -12, 10, 6, -0.4 + wingFlap, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 18, 13, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(-7, -11, 5, 22);
+          ctx.fillRect(3, -11, 5, 22);
+
+          ctx.fillStyle = '#fff';
+          ctx.beginPath();
+          ctx.arc(11, -3, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath();
+          ctx.arc(12, -3, 1.7, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Normal or Golden Mosquito
+          const isGold = t.type === 'golden';
+          if (isGold) {
+            ctx.fillStyle = 'rgba(250, 204, 21, 0.28)';
+            ctx.beginPath();
+            ctx.arc(0, 0, t.radius + 8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Wings
+          ctx.fillStyle = isGold ? 'rgba(254, 240, 138, 0.85)' : 'rgba(226, 232, 240, 0.72)';
+          ctx.beginPath();
+          ctx.ellipse(-3, -13, 13, 6, -0.35 + wingFlap, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.ellipse(-9, -11, 11, 5, -0.65 - wingFlap, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Body
+          ctx.fillStyle = isGold ? '#f59e0b' : '#334155';
+          ctx.beginPath();
+          ctx.ellipse(-4, 2, 15, 7, -0.15, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Stripes
+          ctx.fillStyle = isGold ? '#fef08a' : '#f8fafc';
+          ctx.fillRect(-12, -2, 3, 8);
+          ctx.fillRect(-5, -2, 3, 8);
+
+          // Head & proboscis
+          ctx.fillStyle = isGold ? '#d97706' : '#1e293b';
+          ctx.beginPath();
+          ctx.arc(11, -1, 7, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = isGold ? '#fde047' : '#e2e8f0';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(17, 0);
+          ctx.lineTo(27, 4);
+          ctx.stroke();
+
+          // Eye
+          ctx.fillStyle = isGold ? '#fef08a' : '#f43f5e';
+          ctx.beginPath();
+          ctx.arc(13, -3, 2.3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawScene(nowSec) {
+        ctx.save();
+        if (game.shake > 0.2) {
+          const sx = (Math.random() - 0.5) * game.shake;
+          const sy = (Math.random() - 0.5) * game.shake;
+          ctx.translate(sx, sy);
+        }
+
+        drawBackdrop(nowSec);
+
+        // Splats
+        game.splats.forEach(function (s) {
+          const alpha = Math.max(0, s.life / s.maxLife) * 0.55;
+          ctx.fillStyle = s.gold ? 'rgba(250, 204, 21, ' + alpha + ')' : 'rgba(244, 63, 94, ' + alpha + ')';
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Targets
+        game.targets.forEach(function (t) {
+          drawTarget(t, nowSec);
+        });
+
+        // Particles
+        game.particles.forEach(function (p) {
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+
+        // Floating score popups
+        ctx.font = '800 18px -apple-system, BlinkMacSystemFont, "PingFang HK", sans-serif';
+        ctx.textAlign = 'center';
+        game.popups.forEach(function (pop) {
+          const ratio = Math.max(0, pop.life / pop.maxLife);
+          ctx.globalAlpha = ratio;
+          ctx.fillStyle = '#020617';
+          ctx.fillText(pop.text, pop.x + 1, pop.y + 1);
+          ctx.fillStyle = pop.color;
+          ctx.fillText(pop.text, pop.x, pop.y);
+        });
+        ctx.globalAlpha = 1;
+
+        ctx.restore();
+      }
+
+      function tick(ts) {
+        if (!game.running) return;
+        const dt = Math.min(0.05, (ts - game.lastFrame) / 1000 || 0.016);
+        game.lastFrame = ts;
+
+        game.timeLeft -= dt;
+        if (game.timeLeft <= 0) {
+          game.timeLeft = 0;
+          endGame();
+          return;
+        }
+
+        if (game.feverLeft > 0) {
+          game.feverLeft -= dt;
+          if (game.feverLeft <= 0) {
+            game.feverLeft = 0;
+            el.feverBanner.classList.remove('active');
+          }
+        }
+
+        if (game.shake > 0) {
+          game.shake = Math.max(0, game.shake - dt * 26);
+        }
+
+        // Spawn targets faster as round progresses
+        const spawnInterval = Math.max(0.32, 0.72 - (GAME_DURATION - game.timeLeft) * 0.012);
+        game.spawnAcc += dt;
+        if (game.spawnAcc >= spawnInterval && game.targets.length < 11) {
+          game.spawnAcc = 0;
+          spawnTarget();
+        }
+
+        // Update targets
+        for (let i = game.targets.length - 1; i >= 0; i--) {
+          const t = game.targets[i];
+          t.age += dt;
+          t.x += t.vx * dt;
+          t.y = t.baseY + Math.sin(t.age * t.freq + t.phase) * t.amp;
+          if (t.y < 36) t.y = 36;
+          if (t.y > game.height - 64) t.y = game.height - 64;
+          if (t.x < -80 || t.x > game.width + 80) {
+            game.targets.splice(i, 1);
+          }
+        }
+
+        // Update particles, popups, splats
+        for (let i = game.particles.length - 1; i >= 0; i--) {
+          const p = game.particles[i];
+          p.life -= dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          if (p.life <= 0) game.particles.splice(i, 1);
+        }
+        for (let i = game.popups.length - 1; i >= 0; i--) {
+          const pop = game.popups[i];
+          pop.life -= dt;
+          pop.y -= 42 * dt;
+          if (pop.life <= 0) game.popups.splice(i, 1);
+        }
+        for (let i = game.splats.length - 1; i >= 0; i--) {
+          game.splats[i].life -= dt;
+          if (game.splats[i].life <= 0) game.splats.splice(i, 1);
+        }
+
+        updateHud();
+        drawScene(ts / 1000);
+        game.rafId = requestAnimationFrame(tick);
+      }
+
+      function startGame() {
+        ensureAudio();
+        if (game.rafId) cancelAnimationFrame(game.rafId);
+
+        const name = getPlayerName();
+        safeSet(STORAGE_KEYS.player, name);
+
+        game.running = true;
+        game.score = 0;
+        game.timeLeft = GAME_DURATION;
+        game.combo = 0;
+        game.maxCombo = 0;
+        game.slaps = 0;
+        game.misses = 0;
+        game.feverLeft = 0;
+        game.shake = 0;
+        game.targets = [];
+        game.particles = [];
+        game.popups = [];
+        game.splats = [];
+        game.spawnAcc = 0;
+
+        el.feverBanner.classList.remove('active');
+        el.stageOverlay.classList.add('hidden');
+        el.lastActionHint.textContent = '開波！狂拍蚊子呀！';
+
+        // Spawn 3 initial targets right away
+        spawnTarget();
+        spawnTarget();
+        spawnTarget();
+
+        updateHud();
+        game.lastFrame = performance.now();
+        game.rafId = requestAnimationFrame(tick);
+      }
+
+      function endGame() {
+        game.running = false;
+        if (game.rafId) {
+          cancelAnimationFrame(game.rafId);
+          game.rafId = null;
+        }
+        el.feverBanner.classList.remove('active');
+        updateHud();
+        drawScene(performance.now() / 1000);
+
+        const playerName = getPlayerName();
+        const entry = {
+          id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          name: playerName,
+          score: game.score,
+          slaps: game.slaps,
+          maxCombo: game.maxCombo,
+          ts: Date.now()
+        };
+
+        submitScore(entry);
+
+        const rankIdx = leaderboard.findIndex(function (item) {
+          return item.id === entry.id;
+        });
+        const rank = rankIdx >= 0 ? rankIdx + 1 : leaderboard.length + 1;
+        const prize = getPrizeForEntry(entry.score, rank);
+
+        const totalTaps = game.slaps + game.misses;
+        const acc = totalTaps > 0 ? Math.round((game.slaps / totalTaps) * 100) : 0;
+
+        el.startCard.style.display = 'none';
+        el.resultCard.style.display = 'block';
+        el.resultScore.textContent = entry.score + ' 分';
+        el.resultStats.innerHTML =
+          '<span>🏆 暫列第 <b>' + rank + '</b> 名</span>' +
+          '<span>🦟 拍中 <b>' + game.slaps + '</b> 隻</span>' +
+          '<span>🔥 最高連擊 <b>' + game.maxCombo + '</b></span>' +
+          '<span>🎯 準繩度 <b>' + acc + '%</b></span>';
+
+        if (prize) {
+          playSound('win');
+          const voucherObj = {
+            tier: prize.tier,
+            prizeName: prize.label,
+            playerName: playerName,
+            score: entry.score,
+            rank: rank,
+            code: generateVoucherCode(prize.tier),
+            dateStr: new Date().toLocaleString('zh-HK', { hour12: false })
+          };
+          latestVoucher = voucherObj;
+          safeSet(STORAGE_KEYS.voucher, voucherObj);
+
+          el.resultHeadline.textContent = prize.tier === 'stay' ? '👑 爆分奪得終極大獎！' : '🎉 恭喜贏得營地獎券！';
+          el.prizeCallout.className = 'prize-callout ' + prize.tier;
+          el.prizeCallout.textContent = (prize.tier === 'stay' ? '🏠 ' : '🎯 ') + '你獲得【' + prize.label + ' 1 張】！立即領取電子憑證。';
+          el.claimVoucherBtn.style.display = 'inline-flex';
+        } else {
+          el.resultHeadline.textContent = '時間到！再接再厲';
+          el.prizeCallout.className = 'prize-callout none';
+          el.prizeCallout.textContent = '仲差 ' + Math.max(0, config.actScore - entry.score) + ' 分就拎到【' + config.actName + '】，快啲再拍過！';
+          el.claimVoucherBtn.style.display = 'none';
+        }
+
+        el.stageOverlay.classList.remove('hidden');
+        el.lastActionHint.textContent = '分數已即時更新至排行榜';
+      }
+
+      /* ---------- Modals ---------- */
+      function openVoucherModal(v) {
+        if (!v) {
+          showToast('你仲未有得獎憑證，快啲挑戰達標分數！');
+          return;
+        }
+        el.voucherTicket.className = 'voucher-ticket ' + v.tier;
+        el.voucherBadge.textContent = v.tier === 'stay' ? '👑 銀礦灣終極住宿大獎' : '🎯 銀礦灣活動精選獎賞';
+        el.voucherName.textContent = v.prizeName + ' 1 張';
+        el.voucherSub.textContent = '請截圖保存，並向銀礦灣營職員出示此電子憑證及排行榜紀錄核實領獎。';
+        el.voucherCode.textContent = v.code;
+        el.voucherPlayer.textContent = '得獎者：' + v.playerName;
+        el.voucherScoreMeta.textContent = '分數：' + v.score + ' 分（第 ' + v.rank + ' 名）';
+        el.voucherDate.textContent = '時間：' + v.dateStr;
+        el.voucherModal.classList.remove('hidden');
+      }
+
+      function openAdminModal() {
+        el.cloudUrlInput.value = config.cloudUrl || '';
+        el.stayNameInput.value = config.stayName;
+        el.stayScoreInput.value = config.stayScore;
+        el.actNameInput.value = config.actName;
+        el.actScoreInput.value = config.actScore;
+        el.adminModal.classList.remove('hidden');
+      }
+
+      function buildShareUrl(includeConfig) {
+        let base = window.location.origin + window.location.pathname;
+        if (!base || base.indexOf('http') !== 0) {
+          base = 'https://your-username.github.io/smb-mosquito-game/';
+        }
+        const params = new URLSearchParams();
+        if (includeConfig && config.cloudUrl) params.set('db', config.cloudUrl);
+        if (includeConfig) {
+          params.set('stay', String(config.stayScore));
+          params.set('act', String(config.actScore));
+        }
+        const qs = params.toString();
+        return qs ? base + '?' + qs : base;
+      }
+
+      function exportCsv() {
+        const header = ['排名', '暱稱', '分數', '拍中蚊數', '最高連擊', '得獎類別', '時間'];
+        const lines = [header.join(',')];
+        sortAndTrim(leaderboard).forEach(function (item, idx) {
+          const rank = idx + 1;
+          const prize = getPrizeForEntry(item.score, rank);
+          const row = [
+            rank,
+            '"' + String(item.name || '').replace(/"/g, '""') + '"',
+            item.score,
+            item.slaps || 0,
+            item.maxCombo || 0,
+            '"' + (prize ? prize.label : '未達標') + '"',
+            '"' + new Date(item.ts || Date.now()).toLocaleString('zh-HK', { hour12: false }) + '"'
+          ];
+          lines.push(row.join(','));
+        });
+        const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'smb_mosquito_leaderboard.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('已匯出排行榜 CSV');
+      }
+
+      /* ---------- Event Listeners ---------- */
+      el.canvas.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        handleTap(e.clientX, e.clientY);
+      });
+
+      el.quickStartBtn.addEventListener('click', startGame);
+      el.overlayStartBtn.addEventListener('click', startGame);
+      el.playAgainBtn.addEventListener('click', startGame);
+
+      el.claimVoucherBtn.addEventListener('click', function () {
+        openVoucherModal(latestVoucher);
+      });
+
+      el.myVoucherBtn.addEventListener('click', function () {
+        openVoucherModal(latestVoucher);
+      });
+
+      el.closeVoucherBtn.addEventListener('click', function () {
+        el.voucherModal.classList.add('hidden');
+      });
+      el.closeVoucherBtn2.addEventListener('click', function () {
+        el.voucherModal.classList.add('hidden');
+      });
+      el.voucherModal.addEventListener('click', function (e) {
+        if (e.target === el.voucherModal) el.voucherModal.classList.add('hidden');
+      });
+
+      el.copyVoucherCodeBtn.addEventListener('click', function () {
+        if (latestVoucher) {
+          copyText(latestVoucher.code, '已複製領獎碼：' + latestVoucher.code);
+        }
+      });
+
+      el.muteBtn.addEventListener('click', function () {
+        soundEnabled = !soundEnabled;
+        el.muteBtn.textContent = soundEnabled ? '🔊 音效開' : '🔇 靜音';
+        showToast(soundEnabled ? '已開啟音效' : '已靜音');
+      });
+
+      el.adminBtn.addEventListener('click', openAdminModal);
+      el.closeAdminBtn.addEventListener('click', function () {
+        el.adminModal.classList.add('hidden');
+      });
+      el.adminModal.addEventListener('click', function (e) {
+        if (e.target === el.adminModal) el.adminModal.classList.add('hidden');
+      });
+
+      el.saveAdminBtn.addEventListener('click', function () {
+        const urlVal = (el.cloudUrlInput.value || '').trim();
+        if (urlVal && !/^https:\/\//i.test(urlVal)) {
+          showToast('雲端網址必須以 https:// 開頭');
+          return;
+        }
+        config.cloudUrl = urlVal;
+        config.stayName = (el.stayNameInput.value || '').trim() || '營地住宿券';
+        config.stayScore = Math.max(100, Number(el.stayScoreInput.value) || 800);
+        config.actName = (el.actNameInput.value || '').trim() || '營地活動券';
+        config.actScore = Math.max(50, Number(el.actScoreInput.value) || 400);
+        safeSet(STORAGE_KEYS.config, config);
+        renderConfigLabels();
+        renderLeaderboard();
+        setupCloudPolling();
+        el.adminModal.classList.add('hidden');
+        showToast('主辦方設定已儲存');
+      });
+
+      el.copyConfigLinkBtn.addEventListener('click', function () {
+        const url = buildShareUrl(true);
+        copyText(url, '已複製帶雲端設定的玩家連結！');
+      });
+
+      el.shareLinkBtn.addEventListener('click', function () {
+        const url = buildShareUrl(Boolean(config.cloudUrl));
+        copyText(url, '已複製遊戲連結，快啲 Share 俾朋友！');
+      });
+
+      el.exportCsvBtn.addEventListener('click', exportCsv);
+
+      el.resetLbBtn.addEventListener('click', function () {
+        leaderboard = DEMO_SCORES.slice();
+        safeSet(STORAGE_KEYS.scores, leaderboard);
+        renderLeaderboard();
+        showToast('已重設本機排行榜');
+      });
+
+      el.refreshLbBtn.addEventListener('click', function () {
+        fetchCloudLeaderboard(false);
+      });
+
+      el.tabAll.addEventListener('click', function () {
+        currentTab = 'all';
+        el.tabAll.classList.add('active');
+        el.tabWinners.classList.remove('active');
+        renderLeaderboard();
+      });
+
+      el.tabWinners.addEventListener('click', function () {
+        currentTab = 'winners';
+        el.tabWinners.classList.add('active');
+        el.tabAll.classList.remove('active');
+        renderLeaderboard();
+      });
+
+      el.playerNameInput.addEventListener('input', function () {
+        safeSet(STORAGE_KEYS.player, el.playerNameInput.value.trim());
+        renderLeaderboard();
+      });
+
+      window.addEventListener('keydown', function (e) {
+        if (document.activeElement === el.playerNameInput || document.activeElement.tagName === 'INPUT') return;
+        if (e.code === 'Space' || e.code === 'Enter') {
+          if (!game.running && el.adminModal.classList.contains('hidden') && el.voucherModal.classList.contains('hidden')) {
+            e.preventDefault();
+            startGame();
+          }
+        } else if (e.key === 'm' || e.key === 'M') {
+          el.muteBtn.click();
+        }
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+
+      /* ---------- Init ---------- */
+      window.addEventListener('load', function () {
+        const savedName = safeGet(STORAGE_KEYS.player, '');
+        if (savedName) el.playerNameInput.value = savedName;
+        renderConfigLabels();
+        renderLeaderboard();
+        resizeCanvas();
+        setupCloudPolling();
+      });
+    })();
+  </script>
+</body>
+</html>
